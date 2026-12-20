@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-auto-compact",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Automatically compacts thread context when usage nears the model's limit.",
   "license": "MIT",
   "author": "Dummy-pixel-hash",
