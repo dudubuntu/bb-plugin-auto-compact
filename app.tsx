@@ -9,12 +9,10 @@ const POLL_MS = 30_000;
 function CompressIcon({ className }: { className?: string }) {
   return (
     <svg
-      width="14"
-      height="14"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
+      strokeWidth={1.5}
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
@@ -33,8 +31,6 @@ function CompressIcon({ className }: { className?: string }) {
 function Spinner({ className }: { className?: string }) {
   return (
     <svg
-      width="12"
-      height="12"
       viewBox="0 0 24 24"
       fill="none"
       className={`animate-spin ${className ?? ""}`}
@@ -119,6 +115,8 @@ function CompactButton({ threadId }: { threadId: string }) {
       ? "Compact this thread now"
       : `Context usage ${percent.toFixed(0)}%${hot ? ` (at the ${threshold}% auto-compact threshold)` : ""} — compact this thread now`;
 
+  // Match BB's own header icon buttons: 32px hit area pulled in by -m-1 so it
+  // fits the 28px action row, round hover surface, no visible label.
   return (
     <button
       type="button"
@@ -126,16 +124,14 @@ function CompactButton({ threadId }: { threadId: string }) {
       aria-label="Compact this thread now"
       disabled={running}
       onClick={() => void onClick()}
-      className="inline-flex h-7 items-center gap-1.5 rounded-md border border-border bg-card px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-50"
+      className="-m-1 inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-state-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
     >
-      {running ? <Spinner /> : <CompressIcon />}
-      {running ? "Compacting" : "Compact"}
-      {percent !== null && !running && (
-        <span
-          className={`tabular-nums ${hot ? "text-destructive" : "text-muted-foreground"}`}
-        >
-          {percent.toFixed(0)}%
-        </span>
+      {running ? (
+        <Spinner className="size-4" />
+      ) : (
+        <CompressIcon
+          className={`size-4 ${hot ? "text-destructive" : "text-muted-foreground"}`}
+        />
       )}
     </button>
   );

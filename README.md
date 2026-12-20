@@ -9,8 +9,9 @@ configurable percentage (default 80%).
   cooldown, `enabled` + `thresholdPercent` settings, a `compact_now` RPC,
   and a `bb auto-compact` CLI (`status`, `check`, `now`). Threads whose
   provider cannot compact are reported as unsupported and skipped quietly.
-- `app.tsx` — a **Compact** button in every thread header that compacts the
-  visible thread on demand via the `compact_now` RPC.
+- `app.tsx` — a compact icon button in every thread header that compacts the
+  visible thread on demand via the `compact_now` RPC; its tooltip carries the
+  live context usage and the icon turns red at the threshold.
 - `skills/auto-compact/SKILL.md` — tells agents how the plugin behaves and
   how to use the CLI. BB imports it into agent threads automatically.
 - `server.test.ts` — unit tests over the official fake-plugin harness

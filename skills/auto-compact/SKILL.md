@@ -37,12 +37,14 @@ bb auto-compact now [thread-id] [--json]
 
 ## Manual compaction
 
-Every thread header has a **Compact** button (added by this plugin) that
+Every thread header has a compact icon button (added by this plugin) that
 compacts the visible thread on demand, with a toast confirming the result.
 It works even when the thread is below the auto-compact threshold or when
-auto-compact is disabled. The button shows the thread's live context usage
-next to the label (turning red at the threshold) and a spinner while a
-compaction runs.
+auto-compact is disabled. The button is icon-only and sized like BB's own
+header buttons; its tooltip shows the thread's live context usage (the icon
+turns red at the threshold) and it shows a spinner while a compaction runs.
+BB's context-window popover is core UI with no plugin extension point, so
+the manual action lives in the header rather than inside that popover.
 
 ## Limitations
 
